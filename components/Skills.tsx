@@ -1,80 +1,63 @@
-export default function Skills() {
-  const skillGroups = [
-    {
-      title: "Analytics & BI",
-      skills: [
-        "Product Analytics",
-        "Business Analytics",
-        "Data Analysis",
-        "Data Visualization",
-        "Dashboarding",
-      ],
-    },
-    {
-      title: "Tools & Platforms",
-      skills: [
-        "Power BI",
-        "Tableau",
-        "Excel",
-        "Streamlit",
-        "PostgreSQL",
-      ],
-    },
-    {
-      title: "Programming",
-      skills: [
-        "Python",
-        "SQL",
-        "Java",
-        "Spring Boot",
-      ],
-    },
-    {
-      title: "FinTech & Risk",
-      skills: [
-        "Credit Decisioning",
-        "Lending Intelligence",
-        "Risk Analytics",
-        "Competitive Analysis",
-      ],
-    },
-  ];
+const skillGroups = [
+  {
+    title: "Analytics & BI",
+    icon: "📈",
+    skills: ["Product Analytics", "Business Analytics", "Data Analysis", "Data Visualization", "Dashboarding"],
+  },
+  {
+    title: "Tools & Platforms",
+    icon: "🛠️",
+    skills: ["Power BI", "Tableau", "Excel", "Streamlit", "PostgreSQL"],
+  },
+  {
+    title: "Programming",
+    icon: "💻",
+    skills: ["Python", "SQL", "Java", "Spring Boot"],
+  },
+  {
+    title: "FinTech & Risk",
+    icon: "🏦",
+    skills: ["Credit Decisioning", "Lending Intelligence", "Risk Analytics", "Competitive Analysis"],
+  },
+];
 
+export default function Skills() {
   return (
     <section
       id="skills"
-      className="container-custom py-16 sm:py-20 md:py-24"
+      className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 sm:py-20 md:py-24"
     >
-      <div className="max-w-4xl">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-blue-400">
+      <div className="max-w-3xl">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-blue-400">
           Skills
         </p>
 
-        <h2 className="text-3xl font-bold sm:text-4xl md:text-5xl">
+        <h2 className="text-3xl font-bold leading-tight sm:text-4xl md:text-5xl text-white">
           Technical Expertise
         </h2>
 
-        <p className="mt-6 text-gray-400">
+        <p className="mt-5 text-base text-gray-400 sm:text-lg">
           A blend of analytics, technology, and business understanding
           developed through projects, internships, and research.
         </p>
       </div>
 
-      <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2">
         {skillGroups.map((group) => (
           <div
             key={group.title}
             className="rounded-2xl border border-gray-800 bg-[#111827] p-6"
           >
-            <h3 className="text-xl font-semibold">
-              {group.title}
-            </h3>
+            <div className="flex items-center gap-2 mb-5">
+              <span className="text-xl">{group.icon}</span>
+              <h3 className="text-lg font-semibold text-white">{group.title}</h3>
+            </div>
 
-            <div className="mt-6 flex flex-wrap gap-2">
+            <div className="flex flex-wrap gap-2">
               {group.skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full bg-gray-800 px-3 py-2 text-sm"
+                  className="rounded-full bg-gray-800 border border-gray-700 px-3 py-1.5 text-sm text-gray-300"
                 >
                   {skill}
                 </span>
